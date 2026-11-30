@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1F5FD6,100:6CB6FF&height=200&section=header&text=Gustavo%20Levino&fontSize=56&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Engenharia%20da%20Computa%C3%A7%C3%A3o%20%E2%80%A2%20Em%20busca%20da%20primeira%20vaga%20em%20tecnologia&descSize=16&descAlignY=60" alt="Banner do portfólio de Gustavo Levino" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1F5FD6,100:6CB6FF&height=200&section=header&text=Gustavo%20Levino&fontSize=56&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Engenharia%20da%20Computa%C3%A7%C3%A3o%20%E2%80%A2%20Em%20busca%20de%20conhecimento%20em%20tecnologia&descSize=16&descAlignY=60" alt="Banner do portfólio de Gustavo Levino" />
 
 ### Olá! Eu sou o Gustavo
 
@@ -24,9 +24,9 @@ transformando estudo em prática, um projeto de cada vez.
 
 ## Sobre este repositório
 
-Este é o código do **meu portfólio pessoal**: um site rápido, responsivo e sem frameworks, pensado para que recrutadores entendam **quem eu sou, o que já fiz e o que busco** em poucos segundos.
+Este é o código do **meu portfólio pessoal**: um site rápido, responsivo, pensado para que recrutadores entendam **quem eu sou, o que já fiz e o que busco** em poucos segundos.
 
-> **Ideia central:** todo o conteúdo mora em um único arquivo (`dados.js`). O layout nunca muda. Para atualizar o site, eu edito os dados, faço um commit e, em cerca de 1 minuto, está no ar.
+> **Ideia central:** montar um portifólio editável com permissão de ADM e Visitantes, onde eu possa mudar, adicionar e mexer em arquivos, sem ter que efetivamente alterar diretamente no código.
 
 ## O que tem no site
 

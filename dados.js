@@ -5,7 +5,7 @@ const DADOS = {
   frase: "Busco minha primeira oportunidade CLT em tecnologia, para aplicar o que aprendo e crescer na prática.",
   disponivel: "Disponível para oportunidades CLT",
   local: "Sorocaba, SP",
-  foto: "assets/foto.jpg", // coloque sua foto aqui; sem ela, aparecem as iniciais
+  foto: "assets/foto.png", // coloque sua foto aqui; sem ela, aparecem as iniciais
   curriculo: "assets/Gustavo_Levino.pdf",
 
   contatos: {

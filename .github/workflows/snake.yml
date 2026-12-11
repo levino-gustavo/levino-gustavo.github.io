@@ -1,0 +1,35 @@
+name: Cobra de grãos de café
+
+# Gera a "cobra" que come os commits do seu gráfico de contribuições,
+# nas cores do Coffee Time, e publica os SVGs na branch "output".
+on:
+  schedule:
+    - cron: "0 3 * * *"     # todo dia, 03:00 UTC
+  workflow_dispatch:         # permite rodar na mão (aba Actions > Run workflow)
+  push:
+    branches: [main]
+    paths: [".github/workflows/snake.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Gerar a cobra (modo claro = Manhã, modo escuro = Noite)
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-snake.svg?color_snake=#573B29&color_dots=#EFE6D6,#DEC8A9,#C29A72,#849477,#573B29
+            dist/github-snake-dark.svg?color_snake=#E9B873&color_dots=#2B1D14,#5A4030,#8F6B4A,#C29A72,#F1D7A8
+
+      - name: Publicar na branch output
+        uses: crazy-max/ghaction-github-pages@v4   # se der erro de versão, troque por @v3
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

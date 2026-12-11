@@ -10,7 +10,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/typing-night.svg">
-  <img src="assets/readme/typing-day.svg" alt="Estudante de Engenharia da Computação. Formação técnica em TI e Logística. Transformando estudo em prática. Um projeto de cada vez. Aberto para a primeira vaga CLT." width="620">
+  <img src="assets/readme/typing-day.svg" alt="Estudante de Engenharia da Computação. Formação técnica em TI e Logística. Transformando estudo em prática. Um projeto de cada vez. Aberto para novas experiências!" width="620">
 </picture>
 
 ### Olá! Eu sou o Gustavo
@@ -27,7 +27,7 @@ transformando estudo em prática, um projeto de cada vez.
 
 <br>
 
-<img src="assets/readme/badge-aberto.svg" height="30" alt="Aberto: disponível para CLT">
+<img src="assets/readme/badge-aberto.svg" height="30" alt="Aberto: Novas Experiências">
 <img src="assets/readme/badge-local.svg" height="30" alt="Sorocaba, SP">
 <img src="assets/readme/badge-facens.svg" height="30" alt="Facens, Engenharia da Computação">
 
@@ -151,7 +151,7 @@ Se a minha trajetória combina com a sua vaga, fale comigo:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/footer-night.svg">
-  <img src="assets/readme/footer-day.svg" alt="Obrigado pela visita. Você sempre será bem vindo(a)! Te vejo na próxima!!" width="100%">
+  <img src="assets/readme/footer-day.svg" alt="Obrigado pela visita. Você sempre será bem vindo(a)!" width="100%">
 </picture>
 
 </div>

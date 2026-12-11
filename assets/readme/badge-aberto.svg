@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 262 34" width="262" height="34" role="img" aria-labelledby="t d"><title id="t">Aberto: disponível para CLT</title><desc id="d">Aberto: disponível para CLT</desc><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 262 34" width="262" height="34" role="img" aria-labelledby="t d"><title id="t">Aberto: disponível para novas experiências</title><desc id="d">Aberto: disponível novas experiências</desc><style>
 @keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 @keyframes swing{0%{transform:rotate(-2.4deg)}100%{transform:rotate(2.4deg)}}

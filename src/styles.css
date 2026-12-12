@@ -1,0 +1,301 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-card-hover: var(--card-hover);
+  --color-background-2: var(--background-2);
+  --color-subtle: var(--subtle);
+  --color-pink: var(--pink);
+  --color-orange: var(--orange);
+  --color-success: var(--success);
+  --color-sage: var(--sage);
+  --font-sans: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/*
+ * Troca Dia/Noite suave (amanhecer/anoitecer).
+ * Registrar as variáveis com @property permite ao navegador INTERPOLAR cores e números,
+ * então o site inteiro (fundo, cartões, texto, bordas, cenário) muda junto, quadro a quadro,
+ * em vez de piscar. Duração: THEME_SHIFT_MS em useTheme.ts (2200 ms).
+ */
+@property --background { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --background-2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --foreground { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --card { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --card-foreground { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --card-hover { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --popover { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --popover-foreground { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --primary { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --primary-foreground { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --secondary { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --secondary-foreground { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --muted-foreground { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --subtle { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --accent-foreground { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --sage { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --border { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --input { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --ring { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --scene-sky { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --scene-wall { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --scene-floor-a { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --scene-floor-b { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --day-k { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --overlay-a { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --overlay-b { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+:root {
+  --shift-ms: 2200ms;
+  transition-property: --background, --background-2, --foreground, --card, --card-foreground, --card-hover, --popover, --popover-foreground, --primary, --primary-foreground, --secondary, --secondary-foreground, --muted, --muted-foreground, --subtle, --accent, --accent-foreground, --sage, --border, --input, --ring, --scene-sky, --scene-wall, --scene-floor-a, --scene-floor-b, --day-k, --overlay-a, --overlay-b;
+  transition-duration: var(--shift-ms);
+  transition-timing-function: cubic-bezier(0.55, 0.05, 0.3, 1);
+}
+
+/* Coffee Time: Morning (padrão) — paleta #F6EDDC #DEC8A9 #C29A72 #849477 #573B29 */
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.947 0.025 82);      /* #F6EDDC */
+  --background-2: oklch(0.85 0.045 75);     /* #DEC8A9 */
+  --foreground: oklch(0.34 0.045 50);       /* #573B29 */
+  --card: oklch(0.97 0.018 82 / 0.86);
+  --card-foreground: oklch(0.34 0.045 50);
+  --card-hover: oklch(0.93 0.03 80);
+  --popover: oklch(0.97 0.018 82);
+  --popover-foreground: oklch(0.34 0.045 50);
+  --primary: oklch(0.34 0.045 50);
+  --primary-foreground: oklch(0.96 0.02 82);
+  --secondary: oklch(0.85 0.045 75);
+  --secondary-foreground: oklch(0.34 0.045 50);
+  --muted: oklch(0.9 0.035 78);
+  --muted-foreground: oklch(0.41 0.045 55);
+  --subtle: oklch(0.44 0.045 56);
+  --accent: oklch(0.71 0.075 65);           /* #C29A72 */
+  --accent-foreground: oklch(0.26 0.04 50);
+  --sage: oklch(0.63 0.04 135);             /* #849477 */
+  --pink: oklch(0.71 0.075 65); --orange: oklch(0.71 0.075 65); --success: oklch(0.63 0.04 135);
+  --destructive: oklch(0.55 0.18 30);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.8 0.045 72);
+  --input: oklch(0.8 0.045 72);
+  --ring: oklch(0.5 0.06 55);
+  --scene-sky: oklch(0.9 0.04 80);
+  --scene-wall: oklch(0.85 0.05 72);
+  --scene-floor-a: oklch(0.62 0.06 55);
+  --scene-floor-b: oklch(0.55 0.055 50);
+  --day-k: 1;                               /* 1 = dia, 0 = noite: comanda sol, lua, luzes e raios */
+  --overlay-a: 0.15; --overlay-b: 0.75;
+  --gradient-brand: linear-gradient(90deg, var(--accent), var(--sage));
+  --chart-1: var(--primary); --chart-2: var(--accent); --chart-3: var(--sage); --chart-4: var(--background-2); --chart-5: var(--subtle);
+  --sidebar: var(--background-2); --sidebar-foreground: var(--foreground); --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground); --sidebar-accent: var(--muted); --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border); --sidebar-ring: var(--ring);
+  color-scheme: light;
+}
+
+/* Coffee Time: Night — marrons e âmbar escuros */
+[data-theme="night"] {
+  --background: oklch(0.2 0.02 50);         /* #1F1712 */
+  --background-2: oklch(0.26 0.028 50);     /* #2E221A */
+  --foreground: oklch(0.92 0.03 80);        /* #F1E4CF */
+  --card: oklch(0.25 0.025 50 / 0.86);
+  --card-foreground: oklch(0.92 0.03 80);
+  --card-hover: oklch(0.29 0.03 50);
+  --popover: oklch(0.25 0.025 50);
+  --popover-foreground: oklch(0.92 0.03 80);
+  --primary: oklch(0.76 0.12 72);           /* âmbar #D9A55B */
+  --primary-foreground: oklch(0.2 0.02 50);
+  --secondary: oklch(0.3 0.03 50);
+  --secondary-foreground: oklch(0.92 0.03 80);
+  --muted: oklch(0.29 0.028 50);
+  --muted-foreground: oklch(0.82 0.035 75);
+  --subtle: oklch(0.76 0.035 72);
+  --accent: oklch(0.76 0.12 72);
+  --accent-foreground: oklch(0.2 0.02 50);
+  --sage: oklch(0.66 0.04 135);             /* #8C9A7E */
+  --pink: var(--accent); --orange: var(--accent); --success: var(--sage);
+  --border: oklch(0.36 0.03 55);
+  --input: oklch(0.36 0.03 55);
+  --ring: oklch(0.76 0.12 72);
+  --scene-sky: oklch(0.17 0.02 45);
+  --scene-wall: oklch(0.24 0.03 50);
+  --scene-floor-a: oklch(0.3 0.04 50);
+  --scene-floor-b: oklch(0.2 0.025 45);
+  --day-k: 0;
+  --overlay-a: 0.1; --overlay-b: 0.7;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 4px; }
+
+/*
+ * Cenário placeholder em camadas (troque por ilustrações depois).
+ * Tudo é guiado por --day-k (1 dia → 0 noite): o sol desce e some, a lua sobe, as lâmpadas acendem
+ * e o céu/parede/chão mudam de cor juntos — como um amanhecer ou anoitecer.
+ */
+.scene {
+  background: linear-gradient(180deg, var(--scene-sky) 0%, var(--scene-wall) 58%, var(--scene-floor-a) 58.4%, var(--scene-floor-b) 100%);
+}
+.scene > * { position: absolute; inset: 0; pointer-events: none; }
+.scene-shaft {
+  background: linear-gradient(115deg, transparent 55%, oklch(0.98 0.03 85 / .35) 60%, transparent 72%);
+  opacity: var(--day-k);
+}
+.scene-sun {
+  background: radial-gradient(ellipse 35% 30% at 78% 22%, oklch(0.98 0.04 90 / .9), transparent 70%);
+  opacity: clamp(0, calc((var(--day-k) - 0.3) / 0.7), 1);
+  translate: 0 calc((1 - var(--day-k)) * 70vh);
+}
+.scene-moon {
+  background: radial-gradient(circle 5rem at 78% 22%, oklch(0.9 0.03 90 / .2), oklch(0.8 0.04 250 / .07) 55%, transparent 72%);
+  opacity: clamp(0, calc((0.7 - var(--day-k)) / 0.7), 1);
+  translate: 0 calc(var(--day-k) * 70vh);
+}
+.scene-lamps { opacity: calc(1 - var(--day-k)); }
+.scene-lamps > span {
+  position: absolute; inset: 0; display: block;
+  background:
+    radial-gradient(circle 9rem at 22% 60%, oklch(0.75 0.13 70 / .35), transparent 70%),
+    radial-gradient(circle 6rem at 70% 50%, oklch(0.75 0.13 70 / .22), transparent 70%);
+  animation: lamp-breathe 7s ease-in-out infinite;
+}
+@keyframes lamp-breathe { 0%, 100% { opacity: .82; } 50% { opacity: 1; } }
+.scene-overlay {
+  background: linear-gradient(180deg,
+    color-mix(in oklab, var(--background) calc(var(--overlay-a) * 100%), transparent),
+    color-mix(in oklab, var(--background) calc(var(--overlay-b) * 100%), transparent) 70%,
+    var(--background));
+}
+
+/* Brilho do horizonte durante a troca: dourado ao amanhecer, laranja → anil ao anoitecer. */
+.horizon-wash {
+  position: fixed; inset: 0; z-index: 30; pointer-events: none; mix-blend-mode: soft-light; opacity: 0;
+  animation: horizon-wash var(--shift-ms) cubic-bezier(.4, 0, .2, 1) forwards;
+}
+.horizon-wash[data-kind="dawn"] {
+  background: radial-gradient(130% 80% at 50% 108%, oklch(0.9 0.15 85), oklch(0.8 0.12 45 / .75) 38%, transparent 72%);
+}
+.horizon-wash[data-kind="dusk"] {
+  background: radial-gradient(130% 80% at 50% 108%, oklch(0.72 0.17 48), oklch(0.46 0.15 330 / .75) 40%, oklch(0.3 0.08 270 / .55) 66%, transparent 82%);
+}
+@keyframes horizon-wash {
+  0% { opacity: 0; transform: translateY(16%); }
+  38% { opacity: .95; }
+  100% { opacity: 0; transform: translateY(-8%); }
+}
+.pixel { image-rendering: pixelated; shape-rendering: crispEdges; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Introdução da porta (EntryIntro) */
+.intro-overlay { display: none; }
+html[data-intro="show"] .intro-overlay { display: block; }
+html[data-intro="show"] body { overflow: hidden; }
+.intro-camera { transition: transform 1.3s cubic-bezier(.6,0,.3,1), opacity .5s ease .8s; transform-origin: 50% 50%; }
+.intro-zoom { transform: scale(6); opacity: 0; }
+.intro-frame { perspective: 1400px; border: 10px solid var(--foreground); border-bottom: 0; border-radius: 0.5rem 0.5rem 0 0; background: var(--foreground); }
+.intro-door { position: absolute; inset: 0; transform-origin: left center; transition: transform .9s cubic-bezier(.5,0,.3,1); }
+.intro-door-open { transform: rotateY(-100deg); }
+/* Placeholder: madeira em listras — substitua por doorImage */
+.door-placeholder {
+  background:
+    repeating-linear-gradient(90deg, oklch(0.42 0.06 50) 0 18px, oklch(0.38 0.055 48) 18px 20px, oklch(0.44 0.065 52) 20px 40px);
+  box-shadow: inset 0 0 0 14px oklch(0.34 0.05 48), inset 0 0 40px oklch(0.2 0.03 45 / .6);
+}
+.door-knob { position: absolute; right: 12%; top: 52%; width: 14px; height: 14px; border-radius: 9999px; background: oklch(0.78 0.11 75); }
+
+/* Caderno de anotações: pautas leves + margem */
+.notebook {
+  background-image:
+    linear-gradient(90deg, transparent 1.25rem, color-mix(in oklab, var(--accent) 45%, transparent) 1.25rem, transparent calc(1.25rem + 1px)),
+    repeating-linear-gradient(180deg, transparent 0 calc(1.75rem - 1px), color-mix(in oklab, var(--border) 60%, transparent) calc(1.75rem - 1px) 1.75rem);
+  background-color: var(--card);
+}

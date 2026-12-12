@@ -9,10 +9,17 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// GitHub Pages só serve arquivos estáticos. Com DEPLOY_TARGET=github-pages (definido no workflow
+// .github/workflows/deploy-pages.yml) o build vira um site estático (modo SPA, com index.html).
+// Sem essa variável (Lovable, Vercel, Netlify, Cloudflare) o build continua sendo o de sempre.
+const staticPages = process.env["DEPLOY_TARGET"] === "github-pages";
+
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    ...(staticPages ? { prerender: { enabled: true, crawlLinks: true } } : {}),
   },
+  ...(staticPages ? { nitro: false as const } : {}),
 });

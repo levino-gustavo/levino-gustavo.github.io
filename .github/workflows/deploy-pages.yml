@@ -1,0 +1,51 @@
+name: Publicar o site no GitHub Pages
+
+# Toda vez que você enviar código para a main, o site é construído e publicado.
+# Pré-requisito (uma vez só): Settings > Pages > Build and deployment > Source: "GitHub Actions".
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Instalar dependências
+        run: bun install
+
+      - name: Gerar o site estático
+        run: bun run build
+        env:
+          DEPLOY_TARGET: github-pages
+
+      # Páginas que não existirem caem na home, em vez da tela de erro do GitHub.
+      - name: Criar 404.html
+        run: cp dist/client/index.html dist/client/404.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/client
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

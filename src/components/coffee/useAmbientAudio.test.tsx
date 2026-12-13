@@ -46,7 +46,7 @@ describe("useAmbientAudio", () => {
     advance(AUDIO_FADE_MS + 100);
     const tocando = FakeAudio.all.filter((a) => !a.paused);
     expect(tocando).toHaveLength(1);
-    expect(tocando[0].src).toBe("noite.mp3");
+    expect(tocando[0]?.src).toBe("noite.mp3");
   });
 
   it("mexer no volume DURANTE a troca não prende a faixa antiga (bug original)", () => {
@@ -58,7 +58,7 @@ describe("useAmbientAudio", () => {
     advance(AUDIO_FADE_MS + 100);
     const tocando = FakeAudio.all.filter((a) => !a.paused);
     expect(tocando.map((a) => a.src)).toEqual(["noite.mp3"]);
-    expect(tocando[0].volume).toBeCloseTo(0.8, 2);
+    expect(tocando[0]?.volume).toBeCloseTo(0.8, 2);
   });
 
   it("volume escolhido vale também depois da troca, inclusive volume 0", () => {

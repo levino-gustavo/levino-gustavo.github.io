@@ -113,13 +113,30 @@
 @property --scene-wall { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --scene-floor-a { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --scene-floor-b { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --art-wall { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --art-wall-shade { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --art-frame { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --art-sky-top { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --art-sky-bottom { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --art-sun { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --art-building { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --art-street { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --art-counter-top { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --art-counter-front { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --art-machine { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --art-machine-hi { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --art-barista { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --art-apron { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --art-car { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --art-glow { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --art-cup { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --day-k { syntax: "<number>"; inherits: true; initial-value: 1; }
 @property --overlay-a { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --overlay-b { syntax: "<number>"; inherits: true; initial-value: 0; }
 
 :root {
   --shift-ms: 2200ms;
-  transition-property: --background, --background-2, --foreground, --card, --card-foreground, --card-hover, --popover, --popover-foreground, --primary, --primary-foreground, --secondary, --secondary-foreground, --muted, --muted-foreground, --subtle, --accent, --accent-foreground, --sage, --border, --input, --ring, --scene-sky, --scene-wall, --scene-floor-a, --scene-floor-b, --day-k, --overlay-a, --overlay-b;
+  transition-property: --background, --background-2, --foreground, --card, --card-foreground, --card-hover, --popover, --popover-foreground, --primary, --primary-foreground, --secondary, --secondary-foreground, --muted, --muted-foreground, --subtle, --accent, --accent-foreground, --sage, --border, --input, --ring, --scene-sky, --scene-wall, --scene-floor-a, --scene-floor-b, --art-wall, --art-wall-shade, --art-frame, --art-sky-top, --art-sky-bottom, --art-sun, --art-building, --art-street, --art-counter-top, --art-counter-front, --art-machine, --art-machine-hi, --art-barista, --art-apron, --art-car, --art-glow, --art-cup, --day-k, --overlay-a, --overlay-b;
   transition-duration: var(--shift-ms);
   transition-timing-function: cubic-bezier(0.55, 0.05, 0.3, 1);
 }
@@ -155,7 +172,24 @@
   --scene-wall: oklch(0.85 0.05 72);
   --scene-floor-a: oklch(0.62 0.06 55);
   --scene-floor-b: oklch(0.55 0.055 50);
-  --day-k: 1;                               /* 1 = dia, 0 = noite: comanda sol, lua, luzes e raios */
+  --day-k: 1;                               /* 1 = dia, 0 = noite: comanda sol, lua, luzes e estrelas */
+  --art-wall: oklch(0.88 0.045 78);
+  --art-wall-shade: oklch(0.8 0.06 68);
+  --art-frame: oklch(0.5 0.07 55);
+  --art-sky-top: oklch(0.84 0.08 235);
+  --art-sky-bottom: oklch(0.95 0.05 90);
+  --art-sun: oklch(0.96 0.13 95);
+  --art-building: oklch(0.74 0.04 250);
+  --art-street: oklch(0.64 0.02 60);
+  --art-counter-top: oklch(0.74 0.12 60);
+  --art-counter-front: oklch(0.62 0.12 52);
+  --art-machine: oklch(0.5 0.05 58);
+  --art-machine-hi: oklch(0.64 0.06 62);
+  --art-barista: oklch(0.36 0.03 55);
+  --art-apron: oklch(0.9 0.03 85);
+  --art-car: oklch(0.62 0.2 28);
+  --art-glow: oklch(0.92 0.1 85);
+  --art-cup: oklch(0.97 0.02 85);
   --overlay-a: 0.15; --overlay-b: 0.75;
   --gradient-brand: linear-gradient(90deg, var(--accent), var(--sage));
   --chart-1: var(--primary); --chart-2: var(--accent); --chart-3: var(--sage); --chart-4: var(--background-2); --chart-5: var(--subtle);
@@ -194,6 +228,23 @@
   --scene-floor-a: oklch(0.3 0.04 50);
   --scene-floor-b: oklch(0.2 0.025 45);
   --day-k: 0;
+  --art-wall: oklch(0.2 0.03 50);
+  --art-wall-shade: oklch(0.16 0.03 45);
+  --art-frame: oklch(0.13 0.02 45);
+  --art-sky-top: oklch(0.2 0.06 265);
+  --art-sky-bottom: oklch(0.31 0.07 280);
+  --art-sun: oklch(0.96 0.13 95);
+  --art-building: oklch(0.16 0.04 265);
+  --art-street: oklch(0.25 0.02 260);
+  --art-counter-top: oklch(0.42 0.09 50);
+  --art-counter-front: oklch(0.28 0.06 45);
+  --art-machine: oklch(0.3 0.03 55);
+  --art-machine-hi: oklch(0.42 0.05 60);
+  --art-barista: oklch(0.11 0.02 50);
+  --art-apron: oklch(0.46 0.05 70);
+  --art-car: oklch(0.42 0.14 28);
+  --art-glow: oklch(0.8 0.14 72);
+  --art-cup: oklch(0.82 0.04 80);
   --overlay-a: 0.1; --overlay-b: 0.7;
   color-scheme: dark;
 }
@@ -222,29 +273,6 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
   background: linear-gradient(180deg, var(--scene-sky) 0%, var(--scene-wall) 58%, var(--scene-floor-a) 58.4%, var(--scene-floor-b) 100%);
 }
 .scene > * { position: absolute; inset: 0; pointer-events: none; }
-.scene-shaft {
-  background: linear-gradient(115deg, transparent 55%, oklch(0.98 0.03 85 / .35) 60%, transparent 72%);
-  opacity: var(--day-k);
-}
-.scene-sun {
-  background: radial-gradient(ellipse 35% 30% at 78% 22%, oklch(0.98 0.04 90 / .9), transparent 70%);
-  opacity: clamp(0, calc((var(--day-k) - 0.3) / 0.7), 1);
-  translate: 0 calc((1 - var(--day-k)) * 70vh);
-}
-.scene-moon {
-  background: radial-gradient(circle 5rem at 78% 22%, oklch(0.9 0.03 90 / .2), oklch(0.8 0.04 250 / .07) 55%, transparent 72%);
-  opacity: clamp(0, calc((0.7 - var(--day-k)) / 0.7), 1);
-  translate: 0 calc(var(--day-k) * 70vh);
-}
-.scene-lamps { opacity: calc(1 - var(--day-k)); }
-.scene-lamps > span {
-  position: absolute; inset: 0; display: block;
-  background:
-    radial-gradient(circle 9rem at 22% 60%, oklch(0.75 0.13 70 / .35), transparent 70%),
-    radial-gradient(circle 6rem at 70% 50%, oklch(0.75 0.13 70 / .22), transparent 70%);
-  animation: lamp-breathe 7s ease-in-out infinite;
-}
-@keyframes lamp-breathe { 0%, 100% { opacity: .82; } 50% { opacity: 1; } }
 .scene-overlay {
   background: linear-gradient(180deg,
     color-mix(in oklab, var(--background) calc(var(--overlay-a) * 100%), transparent),
@@ -299,3 +327,51 @@ html[data-intro="show"] body { overflow: hidden; }
     repeating-linear-gradient(180deg, transparent 0 calc(1.75rem - 1px), color-mix(in oklab, var(--border) 60%, transparent) calc(1.75rem - 1px) 1.75rem);
   background-color: var(--card);
 }
+
+/*
+ * Troca Dia/Noite por revelação circular a partir do botão (View Transitions API).
+ * O JS (useTheme.ts) liga data-vt na <html>: a interpolação de cores por @property fica desligada
+ * e o navegador revela o novo tema dentro de um círculo que cresce. Sem suporte, vale o fade acima.
+ */
+html[data-vt] { transition: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
+/* ---------- Cena de abertura (ilustração provisória em camadas) ---------- */
+.art-wall { fill: var(--art-wall); }
+.art-wall-shade { fill: var(--art-wall-shade); }
+.art-frame { fill: var(--art-frame); }
+.art-building { fill: var(--art-building); }
+.art-street { fill: var(--art-street); }
+.art-counter-top { fill: var(--art-counter-top); }
+.art-counter-front { fill: var(--art-counter-front); }
+.art-machine { fill: var(--art-machine); }
+.art-machine-hi { fill: var(--art-machine-hi); }
+.art-barista { fill: var(--art-barista); }
+.art-barista-stroke { stroke: var(--art-barista); fill: none; }
+.art-apron { fill: var(--art-apron); }
+.art-car { fill: var(--art-car); }
+.art-glow { fill: var(--art-glow); }
+.art-cup { fill: var(--art-cup); }
+.art-sun { fill: var(--art-sun); opacity: clamp(0, calc((var(--day-k) - 0.3) / 0.7), 1); transform: translateY(calc((1 - var(--day-k)) * 120px)); }
+.art-moon { opacity: clamp(0, calc((0.7 - var(--day-k)) / 0.7), 1); transform: translateY(calc(var(--day-k) * 120px)); }
+.art-day { opacity: var(--day-k); }
+.art-night { opacity: calc(1 - var(--day-k)); }
+.art-star { animation: art-twinkle 3.2s ease-in-out infinite; }
+.art-lamp { transform-origin: 50% 0; animation: art-swing 6s ease-in-out infinite alternate; }
+.art-bird { animation: art-flap .5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+.art-car-move { animation: art-drive 30s linear infinite; }
+.art-breathe { animation: art-breathe 4.5s ease-in-out infinite; }
+.art-bob { animation: art-bob 3s ease-in-out infinite; }
+.art-steam { animation: art-steam 3.4s ease-out infinite; }
+.art-drip { animation: art-drip 2.6s ease-in infinite; }
+.art-led { animation: art-twinkle 2.2s ease-in-out infinite; }
+@keyframes art-twinkle { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+@keyframes art-swing { from { transform: rotate(-2.2deg); } to { transform: rotate(2.2deg); } }
+@keyframes art-flap { from { transform: scaleY(1); } to { transform: scaleY(.45); } }
+@keyframes art-drive { from { transform: translateX(-90px); } to { transform: translateX(330px); } }
+@keyframes art-breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2.5px); } }
+@keyframes art-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes art-steam { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: .9; } 100% { transform: translateY(-26px); opacity: 0; } }
+@keyframes art-drip { 0%, 55% { transform: translateY(0); opacity: 0; } 60% { opacity: 1; } 100% { transform: translateY(22px); opacity: 0; } }

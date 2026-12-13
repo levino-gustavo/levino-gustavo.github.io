@@ -33,7 +33,7 @@ function CoffeeSection({ id, children, accent }: { id: SectionId; children: Reac
 
 export function Opening({ mode }: { mode: string }) {
   return (
-    <section id="abertura" aria-label="Abertura" className="flex min-h-[calc(100svh-4rem)] flex-col justify-end pb-16 sm:pb-24">
+    <section id="abertura" aria-label="Abertura" className="pb-16 pt-8 sm:pb-24 sm:pt-10">
       <div className="max-w-xl rounded-2xl border border-border bg-card p-6 backdrop-blur-md sm:p-8">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
           {mode === "night" ? "Coffee Time: Night" : "Coffee Time: Morning"}

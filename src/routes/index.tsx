@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Scene } from "@/components/coffee/Scene";
+import { HeroScene } from "@/components/coffee/HeroScene";
 import { EntryIntro } from "@/components/coffee/EntryIntro";
 import { MusicPlayer } from "@/components/coffee/MusicPlayer";
 import { CoffeeNav } from "@/components/coffee/CoffeeNav";
@@ -25,6 +26,7 @@ function Index() {
       <EntryIntro />
       <Scene mode={mode} shift={shift} />
       <CoffeeNav mode={mode} onToggle={toggle} />
+      <HeroScene mode={mode} />
       <main className="mx-auto max-w-5xl px-5 sm:px-8">
         <Opening mode={mode} />
         <AboutCounter />

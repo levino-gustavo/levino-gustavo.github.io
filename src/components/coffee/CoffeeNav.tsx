@@ -2,12 +2,13 @@ import { navItems } from "@/data/nav";
 import { useActiveSection } from "../layout/useActiveSection";
 import { PixelCup } from "./PixelCup";
 import { ThemeToggle } from "./ThemeToggle";
+import type { ThemeOrigin } from "./useTheme";
 import type { ThemeMode } from "./useTheme";
 
 const ids = navItems.map((n) => n.id);
 const links = navItems.slice(1);
 
-export function CoffeeNav({ mode, onToggle }: { mode: ThemeMode; onToggle: () => void }) {
+export function CoffeeNav({ mode, onToggle }: { mode: ThemeMode; onToggle: (origin?: ThemeOrigin) => void }) {
   const active = useActiveSection(ids);
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">

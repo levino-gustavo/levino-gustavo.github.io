@@ -1,19 +1,19 @@
 import type { Profile } from "@/types/portfolio";
 
-// Troque os valores entre colchetes pelos seus dados reais.
 export const profile: Profile = {
   name: "Gustavo Levino",
-  role: "Desenvolvedor em formação",
-  tags: ["Desenvolvimento de Software", "Programação", "Desenvolvimento Web", "Estudante de TI"],
+  role: "Estudante de Engenharia da Computação",
+  headline: "Transformo estudo em prática, um projeto de cada vez.",
+  tags: ["Desenvolvimento web", "HTML e CSS", "Suporte técnico", "Estudante de TI"],
   available: true,
   links: {
-    // github: "https://github.com/seu-usuario",
-    // linkedin: "https://linkedin.com/in/seu-usuario",
-    // email: "voce@exemplo.com",
-    // resume: "/resume/curriculo.pdf",
+    github: "https://github.com/levino-gustavo",
+    linkedin: "https://www.linkedin.com/in/gustavo-levino",
+    email: "gustavolev@outlook.com.br",
+    resume: "/resume/curriculo-gustavo-levino.pdf",
   },
-  education: "[Curso] — [Instituição]",
-  location: "[Cidade, UF]",
-  goal: "Oportunidades na área de tecnologia",
+  education: "Engenharia da Computação, Facens",
+  location: "Sorocaba, SP",
+  goal: "Estágio ou primeira vaga em TI, em suporte técnico ou desenvolvimento de sistemas",
   version: "0.1.0",
 };

@@ -35,7 +35,8 @@ use the editor.
 - Theme: Day/Night via data-theme on <html> ("morning" default, "night"); all colors are oklch tokens in src/styles.css overridden per theme, so components only use semantic classes.
 - Choice persists in localStorage key coffee-theme; an inline script in __root.tsx applies it before paint to avoid a flash.
 - Day/Night switch is a continuous dawn/dusk, not a cut: every theme color token is registered with @property in src/styles.css, so the browser interpolates them over --shift-ms (2200 ms, same as THEME_SHIFT_MS in useTheme.ts and AUDIO_FADE_MS in useAmbientAudio.ts). New color tokens MUST be added to the @property list and to the :root transition-property list, or they will jump instead of fade.
-- Scene is layered (.scene-shaft/.sun/.moon/.lamps/.overlay) and driven by --day-k (1 day, 0 night); during a switch a transient .horizon-wash (gold at dawn, orange→indigo at dusk) plays. Do not add `transition` to body or to elements that use theme tokens with long durations: it fights the root interpolation. prefers-reduced-motion makes the switch instant. Pixel art only for small decorative details.
+- Day/Night switch with View Transitions: useTheme.toggle(origin) reveals the new theme inside a circle that grows from the toggle button (data-vt on <html> turns the @property fade off meanwhile). Browsers without the API, and prefers-reduced-motion, fall back to the color fade (instant when reduced). Do not add long `transition`s to body or theme-colored elements: they fight the root interpolation.
+- Hero illustration lives in src/components/coffee/HeroScene.tsx (window, counter, barista silhouette, coffee machine). Every piece uses .art-* classes whose colors come from --art-* tokens, so the SAME drawing becomes Day or Night; --day-k (1 day, 0 night) drives sun, moon, stars and lights. It is a placeholder: replace it with the final illustrations later. src/components/coffee/Scene.tsx is only the fixed page gradient.
 - Contrast: text tokens were tuned to WCAG AA (4.5:1) over every scene position and over cards in both themes (--muted-foreground, --subtle). Re-check if you change tokens or scene colors.
 - First-visit door intro lives in src/components/coffee/EntryIntro.tsx; the __root inline script sets html[data-intro="show"] before paint (skipped when seen or reduced motion), so returning visitors never see a flash.
 - Page sections live in src/components/coffee/CoffeeSections.tsx; titles/metaphors/one-liners come from src/data/nav.ts (metaphor always shown with the clear title).
@@ -45,3 +46,8 @@ use the editor.
 ## Deploy (GitHub Pages)
 - GitHub Pages only serves static files. `.github/workflows/deploy-pages.yml` builds with `DEPLOY_TARGET=github-pages`, which makes vite.config.ts prerender the pages to static HTML (dist/client) with nitro disabled. Without that variable (Lovable, Vercel, Netlify, Cloudflare) the build is unchanged.
 - Repo Settings > Pages > Source must be "GitHub Actions". Audio files must live in the repo (public/music/); the placeholder /__l5e/ URLs only work inside Lovable.
+
+## Content (src/data)
+- All portfolio text lives in src/data/*.ts (profile, projects, skills, education, experiences, certifications); components only render it. Never invent professional facts: everything comes from the resume or from the live projects. Items the author must fill are commented in the data files (e.g. `details.role` in projects.ts).
+- A project with `details` becomes an expandable card (button with aria-expanded, panel with role=region, `inert` while closed); without `details` it stays a plain card. Cards open independently.
+- The resume PDF is public/resume/curriculo-gustavo-levino.pdf (profile.links.resume). Replace the file to update it.

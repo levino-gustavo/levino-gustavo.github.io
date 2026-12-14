@@ -51,3 +51,7 @@ use the editor.
 - All portfolio text lives in src/data/*.ts (profile, projects, skills, education, experiences, certifications); components only render it. Never invent professional facts: everything comes from the resume or from the live projects. Items the author must fill are commented in the data files (e.g. `details.role` in projects.ts).
 - A project with `details` becomes an expandable card (button with aria-expanded, panel with role=region, `inert` while closed); without `details` it stays a plain card. Cards open independently.
 - The resume PDF is public/resume/curriculo-gustavo-levino.pdf (profile.links.resume). Replace the file to update it.
+
+## Interface components adapted from Vitor Cavalcante Gomes' open library (vitorcg.com.br)
+- SpringSwitch (theme toggle), MagneticLink (main CTA), Typewriter (opening line), TornEdge (torn notebook pages) and the responsive CoffeeNav menu are adapted from his "copia. ajusta. publica." components. Keep the credit line in the footer and in each file header.
+- Rules applied to all of them: colors come from theme tokens (never his orange/blue), nothing depends on hover (mouse-only effects ignore touch), prefers-reduced-motion makes them static, and each stays keyboard/screen-reader friendly. Do not add more effects without a clear purpose (see the Brief: "animações sem propósito" are a restriction).

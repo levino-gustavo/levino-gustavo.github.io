@@ -12,6 +12,9 @@ import { SocialLinks } from "../layout/SocialLinks";
 import { GithubIcon } from "../layout/icons";
 import { PixelCup } from "./PixelCup";
 import { PixelBean, PixelPlant } from "./Pixel";
+import { MagneticLink } from "./MagneticLink";
+import { Typewriter } from "./Typewriter";
+import { TornEdge } from "./TornEdge";
 
 const card = "rounded-2xl border border-border bg-card p-6 backdrop-blur-sm";
 const ph = "text-subtle italic";
@@ -41,12 +44,13 @@ export function Opening({ mode }: { mode: string }) {
           {mode === "night" ? "Coffee Time: Night" : "Coffee Time: Morning"}
         </p>
         <h1 className="mt-3 font-display text-4xl font-semibold leading-tight sm:text-5xl">Coffee Time</h1>
-        <p className="mt-4 text-muted-foreground">
-          {profile.name}, {profile.role.toLowerCase()}. {profile.headline}
+        <p className="mt-4 min-h-14 text-lg sm:min-h-7">
+          {profile.name}, <span className="font-medium"><Typewriter words={profile.roles} /></span>.
         </p>
-        <a href="#projetos" className="mt-6 inline-flex rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform duration-200 hover:-translate-y-0.5">
-          Ver o cardápio de projetos
-        </a>
+        <p className="mt-1 text-muted-foreground">{profile.headline}</p>
+        <div className="mt-5">
+          <MagneticLink href="#projetos">Ver o cardápio de projetos</MagneticLink>
+        </div>
       </div>
     </section>
   );
@@ -189,7 +193,8 @@ export function Ingredients() {
 
 function Note({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="notebook rounded-xl border border-border bg-card p-6 pl-8">
+    <div className="notebook relative rounded-b-xl border border-t-0 border-border bg-card p-6 pl-8 pt-4">
+      <TornEdge above color="var(--card)" />
       <h3 className="font-display text-lg font-semibold">{title}</h3>
       <div className="mt-3 space-y-2 text-sm leading-7">{children}</div>
     </div>
@@ -199,7 +204,7 @@ function Note({ title, children }: { title: string; children: ReactNode }) {
 export function Notebook() {
   return (
     <CoffeeSection id="trajetoria">
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-x-5 gap-y-12 md:grid-cols-2">
         <Note title="Formação">
           {education.map((e) => (
             <p key={e.title}><strong>{e.title}</strong> · {e.institution} <span className="text-subtle">({e.period})</span></p>
@@ -269,6 +274,8 @@ export function Table() {
       </div>
       <footer className="mt-16 text-center text-xs text-subtle">
         Coffee Time · {profile.name} · v{profile.version}
+        <br />
+        Alguns componentes de interface foram adaptados da biblioteca aberta de Vitor Cavalcante Gomes (vitorcg.com.br).
       </footer>
     </CoffeeSection>
   );

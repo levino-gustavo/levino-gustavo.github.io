@@ -66,6 +66,8 @@ export interface Certification {
 export interface Profile {
   name: string;
   headline: string;
+  /** Frases que a máquina de escrever alterna depois do nome na abertura. */
+  roles: string[];
   role: string;
   tags: string[];
   available: boolean;

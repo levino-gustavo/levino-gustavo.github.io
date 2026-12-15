@@ -45,7 +45,7 @@ export function Opening({ mode }: { mode: string }) {
         </p>
         <h1 className="mt-3 font-display text-4xl font-semibold leading-tight sm:text-5xl">Coffee Time</h1>
         <p className="mt-4 min-h-14 text-lg sm:min-h-7">
-          {profile.name}, <span className="font-medium"><Typewriter words={profile.roles} /></span>.
+          {profile.name}, <span className="font-medium"><Typewriter words={profile.roles} /></span>
         </p>
         <p className="mt-1 text-muted-foreground">{profile.headline}</p>
         <div className="mt-5">

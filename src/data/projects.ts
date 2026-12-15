@@ -49,7 +49,7 @@ export const projects: Project[] = [
     shortDescription: "Site de portfólio para um designer em início de carreira mostrar seus trabalhos, baixar o currículo e receber contato. Design do Leandro, programação minha.",
     categories: ["Web"],
     categoryLabel: "Projeto web, para outra pessoa",
-    technologies: ["HTML", "CSS", "GitHub", "GitHub Pages"],
+    technologies: ["HTML", "CSS", "JavaScript", "GitHub", "GitHub Pages"],
     status: "Concluído",
     featured: true,
     demoUrl: "https://leandro026.github.io/PortFolio-/",
@@ -71,7 +71,7 @@ export const projects: Project[] = [
       ],
       applied: [
         "Transformar um design pronto, feito por outra pessoa, em um site funcional",
-        "HTML e CSS responsivos",
+        "HTML, CSS e JavaScript responsivos",
         "Código versionado no GitHub e publicação no GitHub Pages",
       ],
       role: "Programei o site a partir do design feito pelo Leandro.",

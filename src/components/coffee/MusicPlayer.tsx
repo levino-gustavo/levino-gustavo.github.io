@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useAmbientAudio } from "./useAmbientAudio";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
-import { tracks } from "@/assets/music/tracks";
+import { tracks } from "@/data/tracks";
 import { PixelCup } from "./PixelCup";
 import type { ThemeMode } from "./useTheme";
 

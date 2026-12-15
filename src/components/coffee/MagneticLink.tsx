@@ -6,7 +6,10 @@ import { useEffect, useRef, type AnchorHTMLAttributes, type PointerEvent } from 
  * Só reage a mouse (no toque não existe "chegar perto") e fica parado com "reduzir animações".
  * Adaptado do "Botão magnético" da biblioteca aberta de Vitor Cavalcante Gomes (vitorcg.com.br).
  */
-export function MagneticLink({ strength = 0.35, className = "", children, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { strength?: number }) {
+/** Deslocamento máximo, em pixels: o botão só dá uma "puxadinha", nunca foge do lugar. */
+const MAX_PULL = 6;
+
+export function MagneticLink({ strength = 0.12, className = "", children, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { strength?: number }) {
   const area = useRef<HTMLSpanElement>(null);
   const body = useRef<HTMLAnchorElement>(null);
   const label = useRef<HTMLSpanElement>(null);
@@ -32,13 +35,17 @@ export function MagneticLink({ strength = 0.35, className = "", children, ...res
   const onMove = (e: PointerEvent) => {
     if (e.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const r = area.current!.getBoundingClientRect();
-    aim((e.clientX - r.left - r.width / 2) * strength, (e.clientY - r.top - r.height / 2) * strength);
+    let x = (e.clientX - r.left - r.width / 2) * strength;
+    let y = (e.clientY - r.top - r.height / 2) * strength;
+    const len = Math.hypot(x, y);
+    if (len > MAX_PULL) { x = (x / len) * MAX_PULL; y = (y / len) * MAX_PULL; }
+    aim(x, y);
   };
 
   return (
     // Área invisível um pouco maior que o botão: o ímã começa a puxar antes do ponteiro encostar.
     // A margem negativa compensa o preenchimento para não mudar o layout.
-    <span ref={area} onPointerMove={onMove} onPointerLeave={() => aim(0, 0)} className="-m-5 inline-block p-5">
+    <span ref={area} onPointerMove={onMove} onPointerLeave={() => aim(0, 0)} className="-m-4 inline-block p-4">
       <a ref={body} className={`inline-flex rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground outline-none will-change-transform focus-visible:ring-2 focus-visible:ring-ring active:scale-95 ${className}`} {...rest}>
         <span ref={label} className="inline-flex items-center gap-2 will-change-transform">{children}</span>
       </a>

@@ -4,6 +4,13 @@ const VOL_KEY = "coffee-volume";
 /** Duração do crossfade entre faixas. Acompanha a transição Dia/Noite (THEME_SHIFT_MS em useTheme). */
 export const AUDIO_FADE_MS = 2200;
 
+// O controle vai de 0% a 100%, mas isso corresponde a esta faixa audível do áudio:
+// 0% = 8% do volume real, 100% = 88%. (Para silenciar de vez, use o botão de pausa.)
+const VOL_MIN = 0.08;
+const VOL_MAX = 0.88;
+/** Converte o valor do controle (0 a 1) no volume real do <audio>. */
+export const toAudioVolume = (v: number) => VOL_MIN + v * (VOL_MAX - VOL_MIN);
+
 interface Slot {
   el: HTMLAudioElement;
   src: string;
@@ -62,7 +69,7 @@ export function useAmbientAudio(src: string) {
   const apply = useCallback(() => {
     slots.current.forEach((s) => {
       // Curva de potência igual: a soma das duas faixas mantém o volume percebido constante.
-      s.el.volume = Math.min(1, Math.max(0, vol.current * Math.sin((s.gain * Math.PI) / 2)));
+      s.el.volume = Math.min(1, Math.max(0, toAudioVolume(vol.current) * Math.sin((s.gain * Math.PI) / 2)));
     });
   }, []);
 
@@ -97,13 +104,13 @@ export function useAmbientAudio(src: string) {
     const list = slots.current; // o array nunca é recriado, só preenchido
     let v = Number.NaN;
     try { const raw = localStorage.getItem(VOL_KEY); if (raw !== null) v = Number(raw); } catch { /* ignore */ }
-    if (Number.isFinite(v) && v >= 0 && v <= 1) { vol.current = v; setVolumeState(v); }
+    if (Number.isFinite(v) && v >= 0 && v <= 1) { vol.current = v; setVolumeState(v); apply(); }
     return () => {
       if (raf.current !== null) cancelAnimationFrame(raf.current);
       raf.current = null;
       list.forEach((s) => { s.ownPause = !s.el.paused; s.el.pause(); });
     };
-  }, []);
+  }, [apply]);
 
   // Troca de faixa (Dia ↔ Noite). Sempre usa a faixa-alvo mais recente.
   useEffect(() => {
@@ -123,7 +130,8 @@ export function useAmbientAudio(src: string) {
   }, [src, slot, apply, start, run]);
 
   /** O volume só muda o volume: o fade em andamento continua e termina normalmente. */
-  const setVolume = useCallback((v: number) => {
+  const setVolume = useCallback((raw: number) => {
+    const v = Number.isFinite(raw) ? Math.min(1, Math.max(0, raw)) : vol.current;
     vol.current = v;
     setVolumeState(v);
     apply();

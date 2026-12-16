@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { AUDIO_FADE_MS, useAmbientAudio } from "./useAmbientAudio";
+import { AUDIO_FADE_MS, toAudioVolume, useAmbientAudio } from "./useAmbientAudio";
 
 /** <audio> falso: jsdom não toca mídia. Guarda src/volume/pausado para conferirmos o comportamento. */
 class FakeAudio extends EventTarget {
@@ -58,7 +58,7 @@ describe("useAmbientAudio", () => {
     advance(AUDIO_FADE_MS + 100);
     const tocando = FakeAudio.all.filter((a) => !a.paused);
     expect(tocando.map((a) => a.src)).toEqual(["noite.mp3"]);
-    expect(tocando[0]?.volume).toBeCloseTo(0.8, 2);
+    expect(tocando[0]?.volume).toBeCloseTo(toAudioVolume(0.8), 2);
   });
 
   it("volume escolhido vale também depois da troca, inclusive volume 0", () => {
@@ -69,7 +69,7 @@ describe("useAmbientAudio", () => {
     advance(AUDIO_FADE_MS + 100);
     expect(FakeAudio.all.find((a) => !a.paused)?.src).toBe("noite.mp3");
     act(() => result.current.setVolume(0.55));
-    expect(FakeAudio.all.find((a) => !a.paused)?.volume).toBeCloseTo(0.55, 2);
+    expect(FakeAudio.all.find((a) => !a.paused)?.volume).toBeCloseTo(toAudioVolume(0.55), 2);
   });
 
   it("várias trocas seguidas terminam na faixa do último modo", () => {
@@ -86,5 +86,26 @@ describe("useAmbientAudio", () => {
     expect(result.current.playing).toBe(false);
     act(() => result.current.toggle());
     expect(FakeAudio.all.find((a) => !a.paused)?.src).toBe("noite.mp3");
+  });
+
+  it("o controle de 0% a 100% corresponde a 8% a 88% do volume real", () => {
+    const { result } = renderHook(() => useAmbientAudio("dia.mp3"));
+    act(() => result.current.toggle());
+    act(() => result.current.setVolume(0));
+    expect(FakeAudio.all.find((a) => !a.paused)?.volume).toBeCloseTo(0.08, 2);
+    act(() => result.current.setVolume(1));
+    expect(FakeAudio.all.find((a) => !a.paused)?.volume).toBeCloseTo(0.88, 2);
+    expect(result.current.volume).toBe(1);
+  });
+
+  it("restaura o volume salvo sem tocar e ignora valores inválidos", () => {
+    localStorage.setItem("coffee-volume", "0.35");
+    const { result } = renderHook(() => useAmbientAudio("dia.mp3"));
+    expect(result.current.volume).toBe(0.35);
+    expect(FakeAudio.all.every((a) => a.paused)).toBe(true);
+    act(() => result.current.setVolume(Number.NaN));
+    expect(result.current.volume).toBe(0.35);
+    act(() => result.current.setVolume(7));
+    expect(result.current.volume).toBe(1);
   });
 });

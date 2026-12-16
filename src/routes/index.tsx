@@ -12,6 +12,7 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "Coffee Time — Portfólio" },
       { name: "description", content: "Coffee Time: portfólio de um desenvolvedor júnior em formação." },
+      { property: "og:type", content: "website" },
       { property: "og:title", content: "Coffee Time — Portfólio" },
       { property: "og:description", content: "Coffee Time: portfólio de um desenvolvedor júnior em formação." },
     ],

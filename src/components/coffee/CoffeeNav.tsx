@@ -29,8 +29,11 @@ export function CoffeeNav({ mode, onToggle }: { mode: ThemeMode; onToggle: (orig
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-5xl items-center gap-3 px-5 py-2 sm:px-8">
-        <a href="#abertura" className="flex shrink-0 items-center gap-2 font-display text-lg font-semibold">
-          <PixelCup className="size-6" /> <span className="hidden sm:inline">Coffee Time</span>
+        <a href="#abertura" className="group flex shrink-0 items-center font-display text-lg font-semibold">
+          <PixelCup className="brand-cup size-6" />
+          <span className="brand-name grid min-w-0">
+            <span className="min-w-0 overflow-hidden"><span className="block whitespace-nowrap pl-2">Coffee Time</span></span>
+          </span>
         </a>
         <nav aria-label="Seções" className="hidden min-w-0 flex-1 justify-center lg:flex">
           <ul className="flex gap-1">

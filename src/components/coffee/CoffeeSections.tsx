@@ -20,9 +20,10 @@ const card = "rounded-2xl border border-border bg-card p-6 backdrop-blur-sm";
 const ph = "text-subtle italic";
 
 function CoffeeSection({ id, children, accent }: { id: SectionId; children: ReactNode; accent?: ReactNode }) {
-  const item = navItems.find((n) => n.id === id)!;
+  const item = navItems.find((n) => n.id === id);
+  if (!item) return null;
   return (
-    <section id={id} aria-labelledby={`${id}-t`} className="scroll-mt-20 py-16 sm:py-24">
+    <section id={id} aria-labelledby={`${id}-t`} className="scroll-mt-20 break-words py-16 sm:py-24">
       <div className="mb-10 flex items-start justify-between gap-4">
         <div className="min-w-0">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-subtle">{item.metaphor}</p>
@@ -107,7 +108,7 @@ function ProjectCard({ p }: { p: Project }) {
   const panelId = `${uid}-panel`;
   const d = p.details;
   const links = (
-    <div className="relative z-10 flex gap-4 text-sm">
+    <div className="relative z-10 flex flex-wrap gap-4 text-sm">
       {p.githubUrl && <a href={p.githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground"><GithubIcon className="size-4" /> Código</a>}
       {p.demoUrl && <a href={p.demoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground"><ExternalLink className="size-4" /> Ver projeto</a>}
       {!p.githubUrl && !p.demoUrl && <span className="text-xs text-subtle">Sem link público</span>}
@@ -272,7 +273,7 @@ export function Table() {
           <SocialLinks />
         </div>
       </div>
-      <footer className="mt-16 text-center text-xs text-subtle">
+      <footer className="mt-16 pb-16 text-center text-xs text-subtle">
         Coffee Time · {profile.name} · v{profile.version}
         <br />
         Alguns componentes de interface foram adaptados da biblioteca aberta de Vitor Cavalcante Gomes (vitorcg.com.br).

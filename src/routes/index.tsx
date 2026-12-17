@@ -3,6 +3,7 @@ import { Scene } from "@/components/coffee/Scene";
 import { HeroScene } from "@/components/coffee/HeroScene";
 import { EntryIntro } from "@/components/coffee/EntryIntro";
 import { MusicPlayer } from "@/components/coffee/MusicPlayer";
+import { CustomCursor } from "@/components/coffee/CustomCursor";
 import { CoffeeNav } from "@/components/coffee/CoffeeNav";
 import { useTheme } from "@/components/coffee/useTheme";
 import { Opening, AboutCounter, Menu, Ingredients, Notebook, OffCounter, Table } from "@/components/coffee/CoffeeSections";
@@ -38,6 +39,7 @@ function Index() {
         <Table />
       </main>
       <MusicPlayer mode={mode} />
+      <CustomCursor />
     </>
   );
 }

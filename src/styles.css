@@ -401,3 +401,35 @@ html[data-vt] { transition: none; }
 .music-disc-control:hover .music-track > span, .music-disc-control:focus-within .music-track > span { opacity: 1; transition: opacity 0.35s ease 0.12s; }
 @keyframes vinyl-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes track-title-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ---------- Cursor personalizado (CustomCursor.tsx) ---------- */
+/* O cursor do sistema só some enquanto o nosso está visível (a classe é ligada/desligada por JS). */
+html.custom-cursor, html.custom-cursor * { cursor: none !important; }
+/* Camada própria na troca de tema: o cursor continua se mexendo enquanto o círculo de revelação cresce. */
+.cursor-layer { view-transition-name: custom-cursor; }
+::view-transition-old(custom-cursor) { display: none; }
+::view-transition-group(custom-cursor), ::view-transition-new(custom-cursor) { animation: none; }
+
+.cursor-ring, .cursor-dot { position: absolute; top: 0; left: 0; transition: opacity 0.25s ease; }
+.cursor-ring[data-visible="false"], .cursor-dot[data-visible="false"] { opacity: 0; }
+/* Anel e ponto com contorno duplo (cor do texto + cor do fundo): aparecem em qualquer cena, de dia e de noite. */
+.cursor-ring > span {
+  position: absolute; top: -16px; left: -16px; display: block; width: 32px; height: 32px; border-radius: 9999px;
+  border: 1.5px solid var(--foreground); box-shadow: 0 0 0 1.5px var(--background);
+  transition: scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s;
+}
+.cursor-ring[data-hover="true"] > span { scale: 1.6; background-color: color-mix(in oklab, var(--accent) 35%, transparent); }
+.cursor-ring[data-pressed="true"] > span { scale: 0.75; }
+.cursor-dot > span {
+  position: absolute; top: -3px; left: -3px; display: block; width: 6px; height: 6px; border-radius: 9999px;
+  background: var(--foreground); box-shadow: 0 0 0 1.5px var(--background);
+}
+/* Clique: uma onda de café e quadradinhos de pixel voando. */
+.cursor-wave { position: absolute; top: 0; left: 0; }
+.cursor-wave::before {
+  content: ""; position: absolute; top: -14px; left: -14px; width: 28px; height: 28px; border-radius: 9999px;
+  border: 2px solid var(--accent); animation: cursor-wave 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.cursor-spark { position: absolute; top: -3px; left: -3px; width: 6px; height: 6px; animation: cursor-spark 0.55s ease-out forwards; }
+@keyframes cursor-wave { from { transform: scale(0.4); opacity: 0.9; } to { transform: scale(2.4); opacity: 0; } }
+@keyframes cursor-spark { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }

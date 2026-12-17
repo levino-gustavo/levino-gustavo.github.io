@@ -30,6 +30,10 @@ Site estático (React + TanStack Start + Tailwind v4), publicado no GitHub Pages
 - `MusicPlayer.tsx`: disco que gira enquanto toca e mostra o nome da faixa ao passar o mouse ou focar; volume num botão próprio (sem depender de hover).
 - O iOS Safari ignora `HTMLMediaElement.volume` (só vale o volume do aparelho).
 
+## Cursor e contador de visitas
+- `CustomCursor.tsx`: ponto + anel só para mouse (`hover: hover` e `pointer: fine`); no toque, com "cores forçadas" ou sem JS o cursor do sistema fica. Cores vêm dos tokens. Ele tem `view-transition-name` próprio para continuar vivo durante a revelação circular do tema. Com `prefers-reduced-motion` não há atraso nem onda.
+- `VisitorCounter.tsx` + `useVisitorCount.ts` + `RollingCounter.tsx`: "Visitantes do café", número REAL vindo de um serviço gratuito de contagem (`src/data/site.ts`: endpoint, chave, liga/desliga). Soma 1 visita por navegador a cada 12 h; no localhost e em navegadores automatizados só lê. Se o serviço falhar, o contador não aparece: nunca mostre número inventado.
+
 ## Componentes adaptados
-- `SpringSwitch`, `MagneticLink`, `Typewriter`, `TornEdge` e o menu responsivo de `CoffeeNav` foram adaptados da biblioteca aberta de
+- `SpringSwitch`, `MagneticLink`, `Typewriter`, `TornEdge`, `CustomCursor`, `RollingCounter` e o menu responsivo de `CoffeeNav` foram adaptados da biblioteca aberta de
   Vitor Cavalcante Gomes (vitorcg.com.br). Mantenha o crédito no rodapé e no cabeçalho de cada arquivo.

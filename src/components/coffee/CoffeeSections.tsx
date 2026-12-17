@@ -15,6 +15,7 @@ import { PixelBean, PixelPlant } from "./Pixel";
 import { MagneticLink } from "./MagneticLink";
 import { Typewriter } from "./Typewriter";
 import { TornEdge } from "./TornEdge";
+import { VisitorCounter } from "./VisitorCounter";
 
 const card = "rounded-2xl border border-border bg-card p-6 backdrop-blur-sm";
 const ph = "text-subtle italic";
@@ -273,7 +274,8 @@ export function Table() {
           <SocialLinks />
         </div>
       </div>
-      <footer className="mt-16 pb-16 text-center text-xs text-subtle">
+      <VisitorCounter />
+      <footer className="mt-10 pb-16 text-center text-xs text-subtle">
         Coffee Time · {profile.name} · v{profile.version}
         <br />
         Alguns componentes de interface foram adaptados da biblioteca aberta de Vitor Cavalcante Gomes (vitorcg.com.br).

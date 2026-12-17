@@ -10,8 +10,8 @@ import type { Project } from "@/types/portfolio";
 import { profile } from "@/data/profile";
 import { SocialLinks } from "../layout/SocialLinks";
 import { GithubIcon } from "../layout/icons";
-import { PixelCup } from "./PixelCup";
-import { PixelBean, PixelPlant } from "./Pixel";
+import { BeanToy, CatToy, CupToy, PlantToy } from "./PixelToys";
+import { ScrambleText } from "./ScrambleText";
 import { MagneticLink } from "./MagneticLink";
 import { Typewriter } from "./Typewriter";
 import { TornEdge } from "./TornEdge";
@@ -43,7 +43,7 @@ export function Opening({ mode }: { mode: string }) {
     <section id="abertura" aria-label="Abertura" className="pb-16 pt-8 sm:pb-24 sm:pt-10">
       <div className="max-w-xl rounded-2xl border border-border bg-card p-6 backdrop-blur-md sm:p-8">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-          {mode === "night" ? "Coffee Time: Night" : "Coffee Time: Morning"}
+          <ScrambleText text={mode === "night" ? "Coffee Time: Night" : "Coffee Time: Morning"} />
         </p>
         <h1 className="mt-3 font-display text-4xl font-semibold leading-tight sm:text-5xl">Coffee Time</h1>
         <p className="mt-4 min-h-14 text-lg sm:min-h-7">
@@ -60,7 +60,7 @@ export function Opening({ mode }: { mode: string }) {
 
 export function AboutCounter() {
   return (
-    <CoffeeSection id="sobre" accent={<PixelCup className="size-10" />}>
+    <CoffeeSection id="sobre" accent={<CupToy />}>
       <div className={`${card} space-y-4 leading-relaxed`}>
         <p>
           Sou estudante de Engenharia da Computação na Facens, com formação técnica em Tecnologia da Informação e em Logística.
@@ -173,7 +173,7 @@ export function Menu() {
 export function Ingredients() {
   const groups = skills.length ? skills : ["Linguagens", "Ferramentas", "Conceitos"].map((c) => ({ category: c, skills: [{ name: "[Competência]" }, { name: "[Competência]" }] }));
   return (
-    <CoffeeSection id="competencias" accent={<PixelBean className="size-8" />}>
+    <CoffeeSection id="competencias" accent={<BeanToy />}>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {groups.map((g) => (
           <div key={g.category} className={card}>
@@ -241,7 +241,7 @@ export function OffCounter() {
     { Icon: Sparkles, title: "Interesses", text: "[Hobbies e interesses fora da tecnologia]" },
   ];
   return (
-    <CoffeeSection id="pessoal" accent={<PixelPlant className="size-10" />}>
+    <CoffeeSection id="pessoal" accent={<PlantToy />}>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {items.map(({ Icon, title, text }) => (
           <div key={title} className={`${card} border-dashed`}>
@@ -259,7 +259,7 @@ export function OffCounter() {
 
 export function Table() {
   return (
-    <CoffeeSection id="contato" accent={<PixelCup className="size-10" />}>
+    <CoffeeSection id="contato" accent={<CupToy />}>
       <div className={`${card} sm:p-8`}>
         <p className="max-w-lg text-muted-foreground">
           Estou aberto a conversas sobre oportunidades, projetos e aprendizado. Fique à vontade para escrever.
@@ -274,6 +274,7 @@ export function Table() {
           <SocialLinks />
         </div>
       </div>
+      <div className="mt-16 flex justify-center"><CatToy /></div>
       <VisitorCounter />
       <footer className="mt-10 pb-16 text-center text-xs text-subtle">
         Coffee Time · {profile.name} · v{profile.version}

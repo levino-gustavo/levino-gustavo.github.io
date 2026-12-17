@@ -16,7 +16,7 @@ export function VisitorCounter() {
 
   if (!visitorCounter.enabled || !data) return null;
   return (
-    <section aria-label="Visitantes do café" className="mx-auto mt-16 w-fit max-w-full rounded-2xl border border-dashed border-border bg-card px-8 py-5 text-center">
+    <section aria-label="Visitantes do café" className="mx-auto mt-4 w-fit max-w-full rounded-2xl border border-dashed border-border bg-card px-8 py-5 text-center">
       <p className="font-mono text-[11px] uppercase tracking-widest text-subtle">Visitantes do café</p>
       <RollingCounter value={shown} className="mt-2 font-display text-4xl font-semibold text-foreground" />
       <p className="mt-2 text-xs text-muted-foreground">

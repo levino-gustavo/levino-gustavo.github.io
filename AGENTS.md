@@ -34,6 +34,10 @@ Site estático (React + TanStack Start + Tailwind v4), publicado no GitHub Pages
 - `CustomCursor.tsx`: ponto + anel só para mouse (`hover: hover` e `pointer: fine`); no toque, com "cores forçadas" ou sem JS o cursor do sistema fica. Cores vêm dos tokens. Ele tem `view-transition-name` próprio para continuar vivo durante a revelação circular do tema. Com `prefers-reduced-motion` não há atraso nem onda.
 - `VisitorCounter.tsx` + `useVisitorCount.ts` + `RollingCounter.tsx`: "Visitantes do café", número REAL vindo de um serviço gratuito de contagem (`src/data/site.ts`: endpoint, chave, liga/desliga). Soma 1 visita por navegador a cada 12 h; no localhost e em navegadores automatizados só lê. Se o serviço falhar, o contador não aparece: nunca mostre número inventado.
 
+## Brinquedos em pixel art
+- `PixelToys.tsx`: xícara (gole/encher), grão (moer), planta (regar) e gatinho (acordar). Tocar muda o estado com animação em dois quadros e som curto (`src/lib/sfx.ts`, sintetizado, só depois de clique); com mouse dá para arrastar pela seção (um arraste não conta como clique). Cores só por tokens do tema. Cada um tem `aria-label` com o estado atual. Para criar outro: desenhe as linhas do sprite (uma letra por cor, ver `COLORS`) e use `<Toy>`.
+- `ScrambleText.tsx`: rótulo "Coffee Time: Morning/Night" que embaralha e se revela ao carregar, ao trocar de tema e ao passar o mouse.
+
 ## Componentes adaptados
-- `SpringSwitch`, `MagneticLink`, `Typewriter`, `TornEdge`, `CustomCursor`, `RollingCounter` e o menu responsivo de `CoffeeNav` foram adaptados da biblioteca aberta de
+- `SpringSwitch`, `MagneticLink`, `Typewriter`, `TornEdge`, `CustomCursor`, `RollingCounter`, `ScrambleText`, os brinquedos de `PixelToys` e o menu responsivo de `CoffeeNav` foram adaptados da biblioteca aberta de
   Vitor Cavalcante Gomes (vitorcg.com.br). Mantenha o crédito no rodapé e no cabeçalho de cada arquivo.

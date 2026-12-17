@@ -3,7 +3,7 @@ import type { Profile } from "@/types/portfolio";
 export const profile: Profile = {
   name: "Gustavo Levino",
   role: "Estudante de Engenharia da Computação",
-  roles: ["estudante de Engenharia da Computação", "técnico em TI e em Logística", "em busca de um estágio em TI"],
+  roles: ["estudante de Engenharia da Computação", "técnico em TI e em Logística", "em busca de comer-cimento...?"],
   headline: "Transformo estudo em prática, um projeto de cada vez.",
   tags: ["Desenvolvimento web", "HTML e CSS", "Suporte técnico", "Estudante de TI"],
   available: true,
@@ -15,6 +15,6 @@ export const profile: Profile = {
   },
   education: "Engenharia da Computação, Facens",
   location: "Sorocaba, SP",
-  goal: "Estágio ou primeira vaga em TI, em suporte técnico ou desenvolvimento de sistemas",
-  version: "0.1.0",
+  goal: "Aperfeiçoamento em TI, em suporte técnico ou desenvolvimento de sistemas",
+  version: "0.4.1a",
 };

@@ -45,7 +45,7 @@ export const projects: Project[] = [
   },
   {
     slug: "portfolio-leandro",
-    title: "Portfólio de Leandro Pelegrini",
+    title: "Portfólio profissional para Designer",
     shortDescription: "Site de portfólio para um designer em início de carreira mostrar seus trabalhos, baixar o currículo e receber contato. Design do Leandro, programação minha.",
     categories: ["Web"],
     categoryLabel: "Projeto web, para outra pessoa",

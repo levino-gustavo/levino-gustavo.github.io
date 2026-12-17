@@ -9,5 +9,5 @@ export const visitorCounter = {
   endpoint: "https://countapi.mileshilliard.com/api/v1",
   key: "levino-gustavo-coffee-time-visitas",
   /** Uma mesma pessoa só é contada de novo depois deste intervalo (recarregar a página não conta). */
-  hoursBetweenCounts: 12,
+  hoursBetweenCounts: 730,
 };

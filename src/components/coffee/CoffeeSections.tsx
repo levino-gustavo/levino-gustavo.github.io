@@ -1,5 +1,5 @@
 import { useId, useState, type ReactNode } from "react";
-import { ChevronDown, Download, ExternalLink, Mail, MapPin, PawPrint, Camera, Sparkles, Target, GraduationCap } from "lucide-react";
+import { ChevronDown, Download, ExternalLink, Mail, MapPin, Target, GraduationCap } from "lucide-react";
 import { navItems, type SectionId } from "@/data/nav";
 import { projects } from "@/data/projects";
 import { skills } from "@/data/skills";
@@ -10,11 +10,12 @@ import type { Project } from "@/types/portfolio";
 import { profile } from "@/data/profile";
 import { SocialLinks } from "../layout/SocialLinks";
 import { GithubIcon } from "../layout/icons";
-import { BeanToy, CatToy, CupToy, PlantToy } from "./PixelToys";
+import { BeanToy, CupToy, PlantToy } from "./PixelToys";
 import { ScrambleText } from "./ScrambleText";
 import { MagneticLink } from "./MagneticLink";
 import { Typewriter } from "./Typewriter";
 import { TornEdge } from "./TornEdge";
+import { PersonalBoard } from "./PersonalBoard";
 import { VisitorCounter } from "./VisitorCounter";
 
 const card = "rounded-2xl border border-border bg-card p-6 backdrop-blur-sm";
@@ -195,10 +196,10 @@ export function Ingredients() {
 
 function Note({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="notebook relative rounded-b-xl border border-t-0 border-border bg-card p-6 pl-8 pt-4">
+    <div className="notebook relative rounded-b-xl border border-t-0 border-border bg-card p-6 pl-8 pt-7">
       <TornEdge above color="var(--card)" />
-      <h3 className="font-display text-lg font-semibold">{title}</h3>
-      <div className="mt-3 space-y-2 text-sm leading-7">{children}</div>
+      <h3 className="font-display text-lg font-semibold leading-7">{title}</h3>
+      <div className="text-sm leading-7">{children}</div>
     </div>
   );
 }
@@ -216,7 +217,7 @@ export function Notebook() {
           {experiences.length ? experiences.map((e) => (
             <div key={e.title + e.period}>
               <p><strong>{e.title}</strong> · {e.organization} <span className="text-subtle">({e.period})</span></p>
-              {e.highlights && <ul className="mt-1 list-disc space-y-1 pl-5">{e.highlights.map((h) => <li key={h}>{h}</li>)}</ul>}
+              {e.highlights && <ul className="list-disc pl-5">{e.highlights.map((h) => <li key={h}>{h}</li>)}</ul>}
             </div>
           )) : <p className={ph}>[Experiência — onde, quando e o que você fez]</p>}
         </Note>
@@ -235,24 +236,9 @@ export function Notebook() {
 }
 
 export function OffCounter() {
-  const items = [
-    { Icon: PawPrint, title: "Animais", text: "[Seus animais de estimação, se quiser compartilhar]" },
-    { Icon: Camera, title: "Fotos", text: "[Fotos descontraídas — em breve]" },
-    { Icon: Sparkles, title: "Interesses", text: "[Hobbies e interesses fora da tecnologia]" },
-  ];
   return (
     <CoffeeSection id="pessoal" accent={<PlantToy />}>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        {items.map(({ Icon, title, text }) => (
-          <div key={title} className={`${card} border-dashed`}>
-            <div className="mb-4 flex aspect-[4/3] items-center justify-center rounded-xl bg-muted" role="img" aria-label={`Espaço reservado para foto: ${title}`}>
-              <Icon className="size-7 text-subtle" aria-hidden="true" />
-            </div>
-            <h3 className="font-medium">{title}</h3>
-            <p className={`mt-1 text-sm ${ph}`}>{text}</p>
-          </div>
-        ))}
-      </div>
+      <PersonalBoard />
     </CoffeeSection>
   );
 }
@@ -274,7 +260,6 @@ export function Table() {
           <SocialLinks />
         </div>
       </div>
-      <div className="mt-16 flex justify-center"><CatToy /></div>
       <VisitorCounter />
       <footer className="mt-10 pb-16 text-center text-xs text-subtle">
         Coffee Time · {profile.name} · v{profile.version}

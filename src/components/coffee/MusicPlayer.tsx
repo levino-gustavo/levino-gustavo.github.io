@@ -1,18 +1,15 @@
 import { useState } from "react";
 import { Disc3, Pause, Play, Volume, Volume1, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { tracks } from "@/data/tracks";
-import { useAmbientAudio } from "./useAmbientAudio";
-import type { ThemeMode } from "./useTheme";
+import { useMusic } from "./MusicContext";
 
 /**
  * Player discreto: nunca toca sozinho; troca de faixa com crossfade ao mudar Dia/Noite.
  * O disco gira enquanto toca e mostra o nome da faixa ao passar o mouse ou receber foco.
  */
-export function MusicPlayer({ mode }: { mode: ThemeMode }) {
+export function MusicPlayer() {
   const [open, setOpen] = useState(false);
-  const track = tracks[mode];
-  const { playing, volume, setVolume, toggle, error } = useAmbientAudio(track.src);
+  const { track, playing, volume, setVolume, toggle, error } = useMusic();
 
   // Como no YouTube: o alto-falante mostra mais ondas conforme o volume sobe.
   const VolumeIcon = volume < 0.34 ? Volume : volume < 0.67 ? Volume1 : Volume2;

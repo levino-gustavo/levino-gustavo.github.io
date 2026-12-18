@@ -26,6 +26,7 @@ Site estático (React + TanStack Start + Tailwind v4), publicado no GitHub Pages
 ## Música
 - Duas faixas autorais em `public/music/` (Dia: "goody news day"; Noite: "u've to exist"), configuradas em `src/data/tracks.ts`. Nunca toca sozinha; volume em `localStorage` (`coffee-volume`).
 - O controle de volume vai de 0% a 100%, mas corresponde a 8% a 88% do volume real (`toAudioVolume` em `useAmbientAudio.ts`); para silenciar, pause.
+- Um único `MusicProvider` (`MusicContext.tsx`) guarda o áudio da página; `MusicPlayer` e o bilhete "Tocando agora" usam `useMusic()`.
 - `useAmbientAudio.ts` usa dois `<audio>` com crossfade entre Dia e Noite; volume e fade são independentes (mexer no volume nunca cancela a troca).
 - `MusicPlayer.tsx`: disco que gira enquanto toca e mostra o nome da faixa ao passar o mouse ou focar; volume num botão próprio (sem depender de hover).
 - O iOS Safari ignora `HTMLMediaElement.volume` (só vale o volume do aparelho).
@@ -33,6 +34,11 @@ Site estático (React + TanStack Start + Tailwind v4), publicado no GitHub Pages
 ## Cursor e contador de visitas
 - `CustomCursor.tsx`: ponto + anel só para mouse (`hover: hover` e `pointer: fine`); no toque, com "cores forçadas" ou sem JS o cursor do sistema fica. Cores vêm dos tokens. Ele tem `view-transition-name` próprio para continuar vivo durante a revelação circular do tema. Com `prefers-reduced-motion` não há atraso nem onda.
 - `VisitorCounter.tsx` + `useVisitorCount.ts` + `RollingCounter.tsx`: "Visitantes do café", número REAL vindo de um serviço gratuito de contagem (`src/data/site.ts`: endpoint, chave, liga/desliga). Soma 1 visita por navegador a cada 12 h; no localhost e em navegadores automatizados só lê. Se o serviço falhar, o contador não aparece: nunca mostre número inventado.
+
+## Mural da seção Pessoal (quadro de pedidos)
+- `PersonalBoard.tsx`: cortiça com moldura de madeira, fotos instantâneas, a comanda "Pedido nº 001", o bilhete "Tocando agora" (comanda o MESMO player do canto, via `MusicContext.tsx`) e o "Pedido especial" (`HoldButton.tsx`: segurar ~1,2 s para revelar; há um caminho sem segurar para teclado e leitor de tela).
+- Todo o texto e as fotos vêm de `src/data/personal.ts`. Texto entre [colchetes] é provisório e aparece em itálico; nunca invente fatos pessoais. Para uma foto real: arquivo em `public/mural/`, `imageSrc` e `alt` (obrigatório).
+- Bilhetes têm borda serrilhada por máscara CSS; o alfinete fica FORA do `<article>` mascarado, senão é cortado.
 
 ## Brinquedos em pixel art
 - `PixelToys.tsx`: xícara (gole/encher), grão (moer), planta (regar) e gatinho (acordar). Tocar muda o estado com animação em dois quadros e som curto (`src/lib/sfx.ts`, sintetizado, só depois de clique); com mouse dá para arrastar pela seção (um arraste não conta como clique). Cores só por tokens do tema. Cada um tem `aria-label` com o estado atual. Para criar outro: desenhe as linhas do sprite (uma letra por cor, ver `COLORS`) e use `<Toy>`.

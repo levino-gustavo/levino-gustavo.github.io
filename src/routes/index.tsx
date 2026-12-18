@@ -3,6 +3,7 @@ import { Scene } from "@/components/coffee/Scene";
 import { HeroScene } from "@/components/coffee/HeroScene";
 import { EntryIntro } from "@/components/coffee/EntryIntro";
 import { MusicPlayer } from "@/components/coffee/MusicPlayer";
+import { MusicProvider } from "@/components/coffee/MusicContext";
 import { CustomCursor } from "@/components/coffee/CustomCursor";
 import { CoffeeNav } from "@/components/coffee/CoffeeNav";
 import { useTheme } from "@/components/coffee/useTheme";
@@ -24,7 +25,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   const { mode, shift, toggle } = useTheme();
   return (
-    <>
+    <MusicProvider mode={mode}>
       <EntryIntro />
       <Scene mode={mode} shift={shift} />
       <CoffeeNav mode={mode} onToggle={toggle} />
@@ -38,8 +39,8 @@ function Index() {
         <OffCounter />
         <Table />
       </main>
-      <MusicPlayer mode={mode} />
+      <MusicPlayer />
       <CustomCursor />
-    </>
+    </MusicProvider>
   );
 }

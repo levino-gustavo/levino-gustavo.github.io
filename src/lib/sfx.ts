@@ -63,6 +63,8 @@ export const sfx = {
   pop() { const c = audio(); if (!c) return; tone(c, { freq: 480, to: 900, dur: 0.09 }); },
   /** Regador: respingos. */
   water() { const c = audio(); if (!c) return; noise(c, { dur: 0.5, freq: 3200, type: "highpass", peak: 0.5 }); [0.12, 0.26, 0.38].forEach((at) => tone(c, { freq: 900 + at * 900, to: 500, dur: 0.07, at, peak: 0.5 })); },
+  /** Tecla: um clique seco, como de teclado mecânico. */
+  key() { const c = audio(); if (!c) return; tone(c, { freq: 900, to: 380, dur: 0.05, type: "square", peak: 0.5 }); noise(c, { dur: 0.04, freq: 2400, q: 1.5, peak: 0.6 }); },
   /** Miado curtinho. */
   mrrp() { const c = audio(); if (!c) return; tone(c, { freq: 320, to: 540, dur: 0.12, type: "triangle" }); tone(c, { freq: 500, to: 390, dur: 0.11, type: "triangle", at: 0.13 }); },
 };

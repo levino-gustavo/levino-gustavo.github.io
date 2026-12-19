@@ -40,10 +40,13 @@ Site estático (React + TanStack Start + Tailwind v4), publicado no GitHub Pages
 - Todo o texto e as fotos vêm de `src/data/personal.ts`. Texto entre [colchetes] é provisório e aparece em itálico; nunca invente fatos pessoais. Para uma foto real: arquivo em `public/mural/`, `imageSrc` e `alt` (obrigatório).
 - Bilhetes têm borda serrilhada por máscara CSS; o alfinete fica FORA do `<article>` mascarado, senão é cortado.
 
+## Tecla de rolagem
+- `ScrollHint.tsx` (dentro da `HeroScene`, no canto do balcão): clicar ou apertar a seta para baixo no topo desce para `#sobre`. A seta só é capturada no topo, sem Ctrl/Alt/Shift/Meta, fora de campos e controles que usam setas (slider, select, textarea...) e depois da introdução. Some ao rolar (`inert`). Com "reduzir animações": rolagem imediata e tecla parada.
+
 ## Brinquedos em pixel art
 - `PixelToys.tsx`: xícara (gole/encher), grão (moer), planta (regar) e gatinho (acordar). Tocar muda o estado com animação em dois quadros e som curto (`src/lib/sfx.ts`, sintetizado, só depois de clique); com mouse dá para arrastar pela seção (um arraste não conta como clique). Cores só por tokens do tema. Cada um tem `aria-label` com o estado atual. Para criar outro: desenhe as linhas do sprite (uma letra por cor, ver `COLORS`) e use `<Toy>`.
 - `ScrambleText.tsx`: rótulo "Coffee Time: Morning/Night" que embaralha e se revela ao carregar, ao trocar de tema e ao passar o mouse.
 
 ## Componentes adaptados
-- `SpringSwitch`, `MagneticLink`, `Typewriter`, `TornEdge`, `CustomCursor`, `RollingCounter`, `ScrambleText`, os brinquedos de `PixelToys` e o menu responsivo de `CoffeeNav` foram adaptados da biblioteca aberta de
+- `SpringSwitch`, `MagneticLink`, `Typewriter`, `TornEdge`, `CustomCursor`, `RollingCounter`, `ScrollHint`, `ScrambleText`, os brinquedos de `PixelToys` e o menu responsivo de `CoffeeNav` foram adaptados da biblioteca aberta de
   Vitor Cavalcante Gomes (vitorcg.com.br). Mantenha o crédito no rodapé e no cabeçalho de cada arquivo.

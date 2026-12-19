@@ -1,3 +1,4 @@
+import { ScrollHint } from "./ScrollHint";
 import type { ThemeMode } from "./useTheme";
 
 const STARS: Array<[number, number, number, number]> = [
@@ -126,6 +127,7 @@ export function HeroScene({ mode }: { mode: ThemeMode }) {
         <rect y="360" width="1200" height="70" className="art-counter-front" />
         {Array.from({ length: 12 }, (_, i) => <line key={i} x1={i * 100 + 50} y1="360" x2={i * 100 + 50} y2="430" stroke="var(--art-barista)" strokeOpacity=".18" strokeWidth="2" />)}
       </svg>
+      <ScrollHint />
     </div>
   );
 }

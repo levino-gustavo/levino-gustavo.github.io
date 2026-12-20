@@ -15,6 +15,7 @@ import { ScrambleText } from "./ScrambleText";
 import { MagneticLink } from "./MagneticLink";
 import { Typewriter } from "./Typewriter";
 import { TornEdge } from "./TornEdge";
+import { CoffeeFooter } from "./CoffeeFooter";
 import { PersonalBoard } from "./PersonalBoard";
 import { VisitorCounter } from "./VisitorCounter";
 
@@ -261,11 +262,7 @@ export function Table() {
         </div>
       </div>
       <VisitorCounter />
-      <footer className="mt-10 pb-16 text-center text-xs text-subtle">
-        Coffee Time · {profile.name} · v{profile.version}
-        <br />
-        Alguns componentes de interface foram adaptados da biblioteca aberta de Vitor Cavalcante Gomes (vitorcg.com.br).
-      </footer>
+      <CoffeeFooter />
     </CoffeeSection>
   );
 }

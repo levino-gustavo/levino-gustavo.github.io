@@ -75,5 +75,7 @@ export interface Profile {
   education: string;
   location: string;
   goal: string;
+  /** Frase curta do selo "Aberto: ..." do rodapé. */
+  availability: string;
   version: string;
 }

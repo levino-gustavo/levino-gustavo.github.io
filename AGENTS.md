@@ -40,6 +40,9 @@ Site estático (React + TanStack Start + Tailwind v4), publicado no GitHub Pages
 - Todo o texto e as fotos vêm de `src/data/personal.ts`. Texto entre [colchetes] é provisório e aparece em itálico; nunca invente fatos pessoais. Para uma foto real: arquivo em `public/mural/`, `imageSrc` e `alt` (obrigatório).
 - Bilhetes têm borda serrilhada por máscara CSS; o alfinete fica FORA do `<article>` mascarado, senão é cortado.
 
+## Rodapé
+- `CoffeeFooter.tsx`: rodapé em forma de cardápio (marca, selo "Aberto: ...", recado, colunas Navegar / Projetos no ar / Contato com pontinhos até a seta). Tudo vem de `profile`, `navItems` e `projects`; só aparece o que existe (sem blog nem newsletter). O recado é um formulário `mailto:` (abre o e-mail do visitante, nada é guardado). Atenção ao `min-w-0` nos filhos de grid, senão estoura a largura no celular.
+
 ## Tecla de rolagem
 - `ScrollHint.tsx` (dentro da `HeroScene`, no canto do balcão): clicar ou apertar a seta para baixo no topo desce para `#sobre`. A seta só é capturada no topo, sem Ctrl/Alt/Shift/Meta, fora de campos e controles que usam setas (slider, select, textarea...) e depois da introdução. Some ao rolar (`inert`). Com "reduzir animações": rolagem imediata e tecla parada.
 

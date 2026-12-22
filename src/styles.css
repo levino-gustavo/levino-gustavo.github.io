@@ -472,3 +472,10 @@ html.custom-cursor, html.custom-cursor * { cursor: none !important; }
 
 /* Tecla de rolagem (ScrollHint.tsx): afunda sozinha de tempos em tempos. */
 @keyframes key-tap { 0%, 78%, 100% { transform: translateY(0); } 84% { transform: translateY(6px); } 90% { transform: translateY(0); } }
+
+/* Fotos dos animais: caem no quadro uma a uma e voltam todas juntas (PersonalBoard.tsx). */
+.photo-card { rotate: var(--tilt, 0deg); }
+.photo-fall { animation: photo-fall 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.photo-return { animation: photo-return 0.45s ease-in both; }
+@keyframes photo-fall { from { transform: translateY(-140px) scale(1.15); opacity: 0; } 55% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes photo-return { to { transform: translate(-70px, -120px) scale(0.55); opacity: 0; } }

@@ -1,6 +1,7 @@
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Camera, Eye, EyeOff, Lock, Pause, PawPrint, Play, Sparkles, type LucideIcon } from "lucide-react";
-import { personalBoard, type Polaroid } from "@/data/personal";
+import { personalBoard, type AnimalPhoto, type Polaroid } from "@/data/personal";
+import { sfx } from "@/lib/sfx";
 import { HoldButton } from "./HoldButton";
 import { useMusic } from "./MusicContext";
 import { CatToy } from "./PixelToys";
@@ -95,25 +96,104 @@ function SecretOrder() {
   );
 }
 
+/** A foto "Animais" é um baralho: cada toque solta uma foto no quadro; depois da quarta, tocar recolhe todas. */
+function AnimalDeck({ dropped, total, onPress }: { dropped: number; total: number; onPress: () => void }) {
+  const full = dropped >= total;
+  return (
+    <figure style={tilt(-2.5)} className="relative mx-auto w-full max-w-[17rem] rounded-sm bg-card p-3 pb-4 shadow-[0_8px_14px_-6px_rgb(0_0_0/0.45)] transition-[rotate,translate] duration-300 hover:z-10 hover:-translate-y-1 hover:[rotate:0deg] motion-reduce:transition-none">
+      <Pin color={PIN.accent} />
+      <button type="button" onClick={onPress}
+        aria-label={full ? "Animais: as quatro fotos estão soltas. Recolher todas" : `Animais: ${dropped} de ${total} fotos soltas. Soltar a próxima foto`}
+        className="flex aspect-[4/5] w-full cursor-pointer flex-col items-center justify-center gap-3 bg-muted outline-none transition-colors hover:bg-[color-mix(in_oklab,var(--muted)_85%,var(--accent))] focus-visible:ring-2 focus-visible:ring-ring">
+        <PawPrint className="size-8 text-subtle" aria-hidden="true" />
+        <span aria-hidden="true" className="px-4 text-center font-mono text-[11px] uppercase tracking-widest text-muted-foreground">{full ? "toque para recolher" : "toque para soltar uma foto"}</span>
+        <span aria-hidden="true" className="flex gap-1.5">
+          {Array.from({ length: total }, (_, i) => <i key={i} className={`block size-2 rounded-sm ${i < dropped ? "bg-accent" : "bg-border"}`} />)}
+        </span>
+      </button>
+      <figcaption className="mt-3 text-center font-display text-sm">
+        <span className="block font-medium">Animais</span>
+        <span className="block text-xs text-muted-foreground">{personalBoard.animalsCaption}</span>
+      </figcaption>
+      {/* O gatinho em pixel art "cola" no canto da foto, como um adesivo. */}
+      <span className="absolute -bottom-6 -left-5 z-10"><CatToy className="w-20" /></span>
+    </figure>
+  );
+}
+
+function AnimalPolaroid({ a, onRecall }: { a: AnimalPhoto; onRecall?: (() => void) | undefined }) {
+  const photo = <img src={a.imageSrc} alt={a.alt} loading="lazy" className="aspect-[4/5] w-full object-cover" />;
+  return (
+    <figure className="rounded-sm bg-card p-2 pb-3 shadow-[0_8px_14px_-6px_rgb(0_0_0/0.45)]">
+      {onRecall ? (
+        <button type="button" onClick={onRecall} aria-label={`${a.name}, ${a.title}. Recolher todas as fotos`}
+          className="block w-full cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring">{photo}</button>
+      ) : photo}
+      <figcaption className="mt-2 text-center font-display text-xs leading-tight">
+        <span className="block text-sm font-medium">{a.name}</span>
+        <span className="block italic text-muted-foreground">{a.title}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+/** As fotos que já caíram: aparecem uma a uma e voltam todas juntas. */
+function AnimalSpread({ dropped, returning, onRecall }: { dropped: number; returning: boolean; onRecall: () => void }) {
+  const { animals } = personalBoard;
+  if (dropped === 0) return null;
+  return (
+    <ul aria-label="Fotos dos animais" className="grid grid-cols-2 gap-x-3 gap-y-6">
+      {animals.slice(0, dropped).map((a, i) => (
+        <li key={a.id} style={{ "--tilt": `${a.tilt}deg`, animationDelay: returning ? `${(dropped - 1 - i) * 40}ms` : undefined } as CSSProperties}
+          className={`photo-card ${returning ? "photo-return" : "photo-fall"}`}>
+          <AnimalPolaroid a={a} onRecall={dropped === animals.length && i === animals.length - 1 ? onRecall : undefined} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** O quadro de pedidos: cortiça com moldura de madeira, fotos, a comanda do dia e a música tocando. */
 export function PersonalBoard() {
-  const { polaroids, ticket } = personalBoard;
-  const [animais, fotos, interesses] = polaroids as [Polaroid, Polaroid, Polaroid];
+  const { animals, polaroids, ticket } = personalBoard;
+  const [fotos, interesses] = polaroids as [Polaroid, Polaroid];
+  const [dropped, setDropped] = useState(0);
+  const [returning, setReturning] = useState(false);
+  const [note, setNote] = useState("");
+  const timer = useRef(0);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const recall = () => {
+    if (dropped === 0 || returning) return;
+    setNote("Fotos recolhidas.");
+    sfx.pop();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setDropped(0); return; }
+    setReturning(true);
+    timer.current = window.setTimeout(() => { setDropped(0); setReturning(false); }, 520);
+  };
+  const press = () => {
+    if (returning) return;
+    if (dropped < animals.length) {
+      const next = animals[dropped]!;
+      setDropped(dropped + 1);
+      setNote(`${next.name}, ${next.title}.`);
+      sfx.pop();
+    } else recall();
+  };
+
   return (
     <div className="cork rounded-2xl border-[10px] border-[var(--art-counter-front)] p-5 sm:p-8">
+      <p role="status" className="sr-only">{note}</p>
       <div className="grid grid-cols-1 items-start gap-x-6 gap-y-10 lg:grid-cols-3">
-        <div className="space-y-10 lg:order-1">
-          <PolaroidCard p={animais}>
-            {/* O gatinho em pixel art "cola" no canto da foto, como um adesivo. */}
-            <span className="absolute -bottom-6 -left-5 z-10"><CatToy className="w-20" /></span>
-          </PolaroidCard>
-          <PolaroidCard p={interesses} />
-        </div>
+        <div className="lg:col-start-1 lg:row-start-1"><AnimalDeck dropped={dropped} total={animals.length} onPress={press} /></div>
 
-        <div className="lg:order-2 lg:row-span-1">
+        {/* Em telas grandes as fotos caem no espaço livre embaixo da comanda; no celular, logo abaixo do baralho. */}
+        <div className="lg:col-start-2 lg:row-start-2"><AnimalSpread dropped={dropped} returning={returning} onRecall={recall} /></div>
+
+        <div className="lg:col-start-2 lg:row-start-1">
           <Ticket label={`Pedido número ${ticket.number}`} rotate={-0.8} pin="primary">
             <p className="font-mono text-[11px] uppercase tracking-widest text-subtle">Pedido nº {ticket.number}</p>
-            <h3 className="mt-1 font-display text-xl font-semibold leading-tight">Mesa: {ticket.table}</h3>
+            <h3 className="mt-1 font-display text-xl font-semibold leading-tight">{ticket.title}</h3>
             <div className="my-3 border-t border-dashed border-border" />
             <div className="space-y-4 text-sm">
               {ticket.groups.map((g) => (
@@ -135,11 +215,9 @@ export function PersonalBoard() {
           </Ticket>
         </div>
 
-        <div className="space-y-10 lg:order-3">
-          <PolaroidCard p={fotos} />
-          <NowPlaying />
-          <SecretOrder />
-        </div>
+        <div className="lg:col-start-3 lg:row-start-1"><PolaroidCard p={fotos} /></div>
+        <div className="lg:col-start-1 lg:row-start-2"><PolaroidCard p={interesses} /></div>
+        <div className="space-y-10 lg:col-start-3 lg:row-start-2"><NowPlaying /><SecretOrder /></div>
       </div>
     </div>
   );

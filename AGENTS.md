@@ -38,6 +38,7 @@ Site estático (React + TanStack Start + Tailwind v4), publicado no GitHub Pages
 ## Mural da seção Pessoal (quadro de pedidos)
 - `PersonalBoard.tsx`: cortiça com moldura de madeira, fotos instantâneas, a comanda "Pedido nº 001", o bilhete "Tocando agora" (comanda o MESMO player do canto, via `MusicContext.tsx`) e o "Pedido especial" (`HoldButton.tsx`: segurar ~1,2 s para revelar; há um caminho sem segurar para teclado e leitor de tela).
 - Todo o texto e as fotos vêm de `src/data/personal.ts`. Texto entre [colchetes] é provisório e aparece em itálico; nunca invente fatos pessoais. Para uma foto real: arquivo em `public/mural/`, `imageSrc` e `alt` (obrigatório).
+- A foto "Animais" é um baralho (`AnimalDeck`): cada toque solta uma foto de `personalBoard.animals` (caem embaixo da comanda; no celular, logo abaixo); depois da quarta, tocar no baralho ou na última foto recolhe todas. Com "reduzir animações" aparecem e somem sem animação. Fotos em `public/mural/` (4:5; as de Marley e Milly têm só 150 px de largura, substitua por originais maiores quando puder).
 - Bilhetes têm borda serrilhada por máscara CSS; o alfinete fica FORA do `<article>` mascarado, senão é cortado.
 
 ## Rodapé

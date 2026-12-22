@@ -1,10 +1,12 @@
-import { act, createEvent, fireEvent, render, screen } from "@testing-library/react";
+import { act, createEvent, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { personalBoard } from "@/data/personal";
 import { tracks } from "@/data/tracks";
 import { HoldButton } from "./HoldButton";
 import { MusicProvider } from "./MusicContext";
 import { PersonalBoard } from "./PersonalBoard";
+
+vi.mock("@/lib/sfx", () => ({ sfx: { pop: vi.fn(), sip: vi.fn(), pour: vi.fn(), grind: vi.fn(), water: vi.fn(), mrrp: vi.fn(), key: vi.fn() } }));
 
 vi.stubGlobal("Audio", class { src = ""; volume = 1; loop = false; preload = ""; paused = true; play() { this.paused = false; return Promise.resolve(); } pause() { this.paused = true; } addEventListener() {} removeEventListener() {} });
 
@@ -37,11 +39,39 @@ describe("HoldButton", () => {
 describe("PersonalBoard", () => {
   const ui = () => render(<MusicProvider mode="morning"><PersonalBoard /></MusicProvider>);
 
-  it("mostra as fotos reservadas, a comanda e o texto provisório", () => {
+  it("mostra a comanda 'Padrões da casa' com as suas curiosidades e as fotos ainda reservadas", () => {
     ui();
+    expect(screen.getByRole("heading", { name: "Padrões da casa" })).toBeTruthy();
+    expect(screen.getByText("Não pode faltar café..")).toBeTruthy();
+    expect(screen.getByText("....E MAIS CAFÉ!!!!!!")).toBeTruthy();
+    expect(screen.getByText("Tenho fascínio por calistenia e café...")).toBeTruthy();
     expect(screen.getAllByRole("img", { name: /Espaço reservado para foto/ })).toHaveLength(personalBoard.polaroids.length);
-    expect(screen.getByRole("heading", { name: new RegExp(`Mesa: ${personalBoard.ticket.table}`) })).toBeTruthy();
-    expect(screen.getByText("[Curiosidade 1]")).toBeTruthy();
+  });
+
+  it("a foto Animais solta uma foto por toque e, na quarta, tocar recolhe todas", () => {
+    vi.stubGlobal("matchMedia", (q: string) => ({ matches: q.includes("reduce"), media: q, addEventListener() {}, removeEventListener() {} }));
+    ui();
+    const baralho = () => screen.getByRole("button", { name: /^Animais:/ });
+    expect(screen.queryByRole("list", { name: "Fotos dos animais" })).toBeNull();
+    for (let i = 1; i <= 4; i++) {
+      fireEvent.click(baralho());
+      expect(within(screen.getByRole("list", { name: "Fotos dos animais" })).getAllByRole("figure")).toHaveLength(i);
+    }
+    expect(screen.getByRole("img", { name: /Gata cinza rajada/ })).toBeTruthy();
+    expect(screen.getByRole("img", { name: /Gata branca com manchas pretas/ })).toBeTruthy();
+    // só a última foto é botão para recolher
+    fireEvent.click(screen.getByRole("button", { name: /Clarice, Improba da silva\. Recolher todas as fotos/ }));
+    expect(screen.queryByRole("list", { name: "Fotos dos animais" })).toBeNull();
+    vi.unstubAllGlobals();
+  });
+
+  it("o baralho também recolhe quando todas já caíram", () => {
+    vi.stubGlobal("matchMedia", (q: string) => ({ matches: q.includes("reduce"), media: q, addEventListener() {}, removeEventListener() {} }));
+    ui();
+    for (let i = 0; i < 4; i++) fireEvent.click(screen.getByRole("button", { name: /^Animais:/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Recolher todas$/ }));
+    expect(screen.queryByRole("list", { name: "Fotos dos animais" })).toBeNull();
+    vi.unstubAllGlobals();
   });
 
   it("o bilhete 'Tocando agora' controla a faixa do período", () => {
